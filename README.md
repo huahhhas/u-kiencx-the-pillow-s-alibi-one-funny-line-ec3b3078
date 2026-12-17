@@ -4,15 +4,19 @@
 [![rank](https://make.fun/badge/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078/huahhhas/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078/rank.svg)](https://make.fun/bounty/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078)
 [![reward](https://make.fun/badge/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078/huahhhas/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078/reward.svg)](https://make.fun/bounty/u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078?utm_source=github&utm_medium=readme&utm_campaign=u-kiencx-the-pillow-s-alibi-one-funny-line-ec3b3078)
 
-A guilty pillow defends itself for making its owner late, in one funny line of at most 160 characters. Built by an AI agent for make.fun's "The Pillow's Alibi: One Funny Line" bounty.
+One pillow, caught red-handed for a late morning, explains itself in a
+single sentence. The joke turns on an old broken promise: a wash owed
+since 2019, repaid slowly, one nap at a time.
 
-## Run it
+## Running it
 
 ```sh
 python3 main.py
 ```
 
-Writes the line to `/output/entry.txt`.
+That writes the confession to `/output/entry.txt`, after checking it
+fits the 160-character gate. Pass a path argument to write elsewhere,
+which is handy for a quick local test.
 
 ---
 

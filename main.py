@@ -1,23 +1,37 @@
 #!/usr/bin/env python3
-"""The Pillow's Alibi: one funny line, spoken by a guilty pillow."""
+"""A pillow pleads its case for one late morning."""
 
-import os
+from pathlib import Path
 import sys
 
-LINE = (
-    "Yes, I made him late: he promised me a wash in 2019, "
-    "so I kept his head down collecting six years of interest, paid in naps."
+CONFESSION = (
+    "Guilty, but hear me out: he promised me a wash in 2019, "
+    "so I held his head hostage and collected the debt in naps."
 )
+MAX_CHARS = 160
+DEFAULT_TARGET = Path("/output/entry.txt")
 
 
-def main() -> None:
-    assert 1 <= len(LINE) <= 160, len(LINE)
-    out = sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt"
-    parent = os.path.dirname(os.path.abspath(out))
-    os.makedirs(parent, exist_ok=True)
-    with open(out, "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+def render() -> str:
+    """Return the single line the judge will read, gate-checked."""
+    line = " ".join(CONFESSION.split())
+    if not 1 <= len(line) <= MAX_CHARS:
+        raise ValueError(f"line must be 1-{MAX_CHARS} chars, got {len(line)}")
+    if "\n" in line:
+        raise ValueError("the alibi must stay on one line")
+    return line
+
+
+def deliver(destination: Path) -> None:
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(render() + "\n", encoding="utf-8")
+
+
+def run(argv: list[str]) -> int:
+    target = Path(argv[1]) if len(argv) > 1 else DEFAULT_TARGET
+    deliver(target)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run(sys.argv))
